@@ -23,7 +23,7 @@ Première tâche, trouver une image de la Joconde en bonne résolution. Rapide r
 
 ## Première tentative
 
-Tout d'abord je dois réduire la taille de mon image à 45 x 66 pixels. Euh, pourquoi j'ai cherché une image de bonne résolution ? Au début je pensais séparer l'image en carrés 30 x 30 et calculer la couleur moyenne de chaque carrée, mais j'ai décidé de faire confiance à Processing qui fait peut-être la même chose mais en mieux :
+Tout d'abord je dois réduire la taille de mon image à 45 x 66 pixels. Euh, pourquoi j'ai cherché une image de bonne résolution ? :confused: Au début je pensais séparer l'image en carrés 30 x 30 et calculer la couleur moyenne de chaque carrée, mais j'ai décidé de faire confiance à Processing qui fait peut-être la même chose mais en mieux :
 
 ```java
 final int LISA_W = 45;
@@ -49,8 +49,61 @@ for (int y = 0; y < LISA_H; y++) {
 }
 ```
 
-Et voici le résultat :
+Et voici le résultat (click droit sur l'image pour le voir en taille réelle):
 
 ![lisa01](lisa01.png)
 
 Pas mal !
+
+Maintenant les choses semblent simples : remplacer la couleur de chaque pixel par la couleur du Rubik's cube la plus proche et le tour est joue !
+
+Mais quelles sont les couleurs du Rubik's cube ? En googlant, je tombe sur [cette palette](https://www.schemecolor.com/rubik-cube-colors.php) qui me plaît bien :
+
+```java
+color[] rubikColors = {
+  #009B48, // green
+  #B90000, // red
+  #0045AD, // blue
+  #FF5900, //orange
+  #FFFFFF, // white
+  #FFD500, // yellow
+};
+```
+
+Pour mesurer la « proximité » entre deux couleurs, je les considère comme des points dans un espacé 3D (RGB) et j'utilise la distance Euclidienne :
+
+```java
+float distColor(color c1, color c2) {
+  return dist(red(c1), green(c1), blue(c1), red(c2), green(c2), blue(c2));
+}
+```
+
+Et pour trouver la couleur la plus dans une palette :
+
+```java
+color closestColor(color c, color[] palette) {
+  int closest = 0;
+  float dMin = distColor(c, palette[0]);
+
+  for (int i = 1; i < palette.length; i++) {
+    float d = distColor(c, palette[i]);
+    if (d < dMin) {
+      closest = i;
+      dMin = d;
+    }
+  }
+
+  return palette[closest];
+}
+```
+
+Maintenant, pour dessiner l'image en couleurs Rubik's cube, il fzut juste légèrement modifier la boucle qui parcourt les pixels ;
+
+```java
+for (int y = 0; y < LISA_H; y++) {
+  for (int x = 0; x < LISA_W; x++) {
+    fill(closestColor(lisa.pixels[i++], rubikColors));
+    rect(x * LISA_PSIZE, y * LISA_PSIZE, LISA_PSIZE, LISA_PSIZE, LISA_PSIZE / 6);
+  }
+}
+```

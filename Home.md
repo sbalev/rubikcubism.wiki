@@ -18,4 +18,39 @@ $ calc
 
 On aurait donc 15 x 22 cubes ou 45 x 66 « pixels ». Si ce sont des cubes standard, le tableau doit mesurer environ 85 x 125 cm avec une densité de 1.33 dpi. Cool !
 
-Première tâche, trouver une image de la Joconde en bonne résolution. Rapide recherche sur Google images, je tombe [ici](https://www.lequotidiendelart.com/articles/15526-la-joconde-d%C3%A9m%C3%A9nage.html). 1400 x 2052 pixels, magnifique ! Heureusement j'ai un écran 4K me permettant de voir l'image entier en 100%.
+Première tâche, trouver une image de la Joconde en bonne résolution. Rapide recherche sur Google images, je tombe [ici](https://www.lequotidiendelart.com/articles/15526-la-joconde-d%C3%A9m%C3%A9nage.html). 1400 x 2052 pixels, magnifique ! Heureusement j'ai un écran 4K me permettant de voir l'image entier en 100%. Un petit passage par Gimp pour couper un peu les bords afin de passer à 1350 x 1980, soit 30*45 x 30*66 et c'est parti !
+
+
+## Première tentative
+
+Tout d'abord je dois réduire la taille de mon image à 45 x 66 pixels. Euh, pourquoi j'ai cherché une image de bonne résolution ? Au début je pensais séparer l'image en carrés 30 x 30 et calculer la couleur moyenne de chaque carrée, mais j'ai décidé de faire confiance à Processing qui fait peut-être la même chose mais en mieux :
+
+```java
+final int LISA_W = 45;
+final int LISA_H = 66;
+final int LISA_PSIZE = 30;
+
+PImage lisa = loadImage("joconde1350x1980.jpg");
+lisa.resize(LISA_W, LISA_H);
+lisa.loadPixels();
+```
+
+Maintenant il ne reste qu'à agrandir les pixels  et les dessiner en carrés :
+
+```java
+lisa.loadPixels();
+stroke(0);
+int i = 0;
+for (int y = 0; y < LISA_H; y++) {
+  for (int x = 0; x < LISA_W; x++) {
+    fill(lisa.pixels[i++]);
+    rect(x * LISA_PSIZE, y * LISA_PSIZE, LISA_PSIZE, LISA_PSIZE, LISA_PSIZE / 6);
+  }
+}
+```
+
+Et voici le résultat :
+
+![lisa01](lisa01.png)
+
+Pas mal !

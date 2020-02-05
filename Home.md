@@ -108,4 +108,4 @@ for (int y = 0; y < LISA_H; y++) {
 }
 ```
 
-[lisa02](lisa02.png)
+![lisa02](lisa02.png)

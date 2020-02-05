@@ -1,1 +1,19 @@
-Welcome to the rubikcubism wiki!
+# Rubikcubisme
+
+## Introduction
+
+J'ai vu passer [ici](https://www.afp.com/fr/infos/3732/la-joconde-en-rubiks-cube-de-lartiste-invader-mise-aux-encheres-doc-1oh18v2) et [là](https://www.connaissancedesarts.com/art-contemporain/la-joconde-version-street-art-dinvader-en-vente-a-paris-11132126/) que la « Rubik Mona Lisa » de l'artiste Invader sera mise en enchère le 23 février à Paris. J'adore l'idée du Rubikcubisme mais ce n'est pas dans mes moyens (prix estimé 120-150 K€). Je pourrais donc peut-être le copier ? Mais avant d'investir 4K€ en Rubik's cubes, j'ai décidé de produire une image pour voir si ça rend bien.
+
+Les nombreux articles que j'ai lus disent que l'œuvre est composée de (près de) 330 Rubik's cubes. La Joconde de Leonardo fait 53 x 77 cm. En supposant qu'Invader a essayé d'avoir un format proche de l'original, faisons quelques calculs :
+
+```
+$ calc
+
+; r=53/77
+; sqrt(330*r)
+	15.07125930846049582551
+; 330/15
+	22
+```
+
+On aurait donc 15 x 22 cubes ou 45 x 66 « pixels ». Si ce sont des cubes standard, le tableau doit mesurer environ 85 x 125 cm avec une densité de 1.33 dpi. Cool !

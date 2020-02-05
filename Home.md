@@ -97,7 +97,7 @@ color closestColor(color c, color[] palette) {
 }
 ```
 
-Maintenant, pour dessiner l'image en couleurs Rubik's cube, il fzut juste légèrement modifier la boucle qui parcourt les pixels ;
+Maintenant, pour dessiner l'image en couleurs Rubik's cube, il faut juste légèrement modifier la boucle qui parcourt les pixels ;
 
 ```java
 for (int y = 0; y < LISA_H; y++) {
@@ -107,3 +107,5 @@ for (int y = 0; y < LISA_H; y++) {
   }
 }
 ```
+
+[lisa02](lisa02.png)

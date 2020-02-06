@@ -125,13 +125,15 @@ J'ai fait une petite classe et avant de l'utiliser pour les couleurs, un test ra
 Bon, passons maintenant à l'application des k-means sur notre image. Tout d'abord deux fonctions de conversion entre tableau et couleur :
 
 ```java
-float[] colorToArray(color c) {
-  float[] a = {red(c), green(c), blue(c)};
-  return a;
+void colorToRgb(color c, float[] rgb) {
+  rgb[0] = red(c);
+  rgb[1] = green(c);
+  rgb[2] = blue(c);
 }
 
-color arrayToColor(float[] a) {
-  return color(a[0], a[1], a[2]);
+// converts array array of [r, g, b] to Processing's color
+color rgbToColor(float[] rgb) {
+  return color(rgb[0], rgb[1], rgb[2]);
 }
 ```
 
@@ -140,10 +142,14 @@ Et ensuite :
 ```java
 lisa.loadPixels();
 
+PImage lisa = loadImage("joconde1350x1980.jpg");
+image(lisa, 1350, 0);
+lisa.loadPixels();
+
 // Prepare data for k-means
-float[][] arrPixels = new float[lisa.pixels.length][];
+float[][] arrPixels = new float[lisa.pixels.length][3];
 for (int i = 0; i < lisa.pixels.length; i++) {
-  arrPixels[i] = colorToArray(lisa.pixels[i]);
+  colorToRgb(lisa.pixels[i], arrPixels[i]);
 }
 
 // Run k-means
@@ -152,7 +158,7 @@ km.compute();
 
 // use the palette found by k-means
 for (int i = 0; i < lisa.pixels.length; i++) {
-  lisa.pixels[i] = arrayToColor(km.getCentroid(km.getCluster(i)));
+  lisa.pixels[i] = rgbToColor(km.getCentroid(km.getCluster(i)));
 }
 
 lisa.updatePixels();
@@ -161,3 +167,11 @@ lisa.updatePixels();
 Tadaaam ! En haut à gauche la palette calculée par k-means, à droite l'image original pour comparaison.
 
 ![lisa03](lisa03.png)
+
+Bon, je sais, je peux faire ça avec Gimp en 10 secondes, mais c'est tellement plus fun de le faire tout seul comme un grand !
+
+Jouons encore un peu avec les couleurs. Un passage [ici](https://en.wikipedia.org/wiki/Color_quantization#Algorithms) a attiré mon attention.
+
+> The three color channels are usually red, green, and blue, but another popular choice is the Lab color space, in which Euclidean distance is more consistent with perceptual difference.
+
+Mais c'est quoi cet espace [Lab](https://en.wikipedia.org/wiki/CIELAB_color_space) ? Bon, je n'ai pas tout compris, mais ça ne m'étonne pas beaucoup, c'était inventé par des [illuminés](https://en.wikipedia.org/wiki/International_Commission_on_Illumination) :smiley:. En revanche, j'ai choppé des formules de conversion [ici](http://www.easyrgb.com/en/math.php).

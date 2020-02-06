@@ -118,4 +118,46 @@ Ok, les [couleurs](https://xkcd.com/1882/), ce n'est pas si simple. J'ai un plan
 
 ## Quantification
 
-La [quantification des couleurs](https://en.wikipedia.org/wiki/Color_quantization) est une technique qui consiste à réduire le nombre des couleurs d'une image en la gardant visuellement proche de l'original. Le principe est de regrouper les couleurs proches en clusters et de prendre le « centre » de chaque cluster comme couleur représentatif. On considère toujours les couleurs comme des points dans un espace euclidien et on applique des techniques de clustering standard. C'est parti donc pour implanter la méthode des [k-means](https://en.wikipedia.org/wiki/K-means_clustering).
+La [quantification des couleurs](https://en.wikipedia.org/wiki/Color_quantization) est une technique qui consiste à réduire le nombre des couleurs d'une image en la gardant visuellement proche de l'original. Le principe est de regrouper les couleurs proches en clusters et de prendre le « centre » de chaque cluster comme couleur représentatif. On considère toujours les couleurs comme des points dans un espace euclidien et on applique des techniques de clustering standard. C'est parti donc pour implanter la méthode des [k-means](https://en.wikipedia.org/wiki/K-means_clustering). Et puisque on y est, faisons les choses proprement pour que la méthode puisse s'appliquer non seulement aux couleurs mais à n'importe quelles données.
+
+J'ai fait une petite classe et avant de l'utiliser pour les couleurs, un test rapide [ici](https://github.com/sbalev/rubikcubism/tree/master/test_kmeans) afin de m'assurer qu'elle fonctionne bien.
+
+Bon, passons maintenant à l'application des k-means sur notre image. Tout d'abord deux fonctions de conversion entre tableau et couleur :
+
+```java
+float[] colorToArray(color c) {
+  float[] a = {red(c), green(c), blue(c)};
+  return a;
+}
+
+color arrayToColor(float[] a) {
+  return color(a[0], a[1], a[2]);
+}
+```
+
+Et ensuite :
+
+```java
+lisa.loadPixels();
+
+// Prepare data for k-means
+float[][] arrPixels = new float[lisa.pixels.length][];
+for (int i = 0; i < lisa.pixels.length; i++) {
+  arrPixels[i] = colorToArray(lisa.pixels[i]);
+}
+
+// Run k-means
+KMeans km = new KMeans(arrPixels, rubikColors.length);
+km.compute();
+
+// use the palette found by k-means
+for (int i = 0; i < lisa.pixels.length; i++) {
+  lisa.pixels[i] = arrayToColor(km.getCentroid(km.getCluster(i)));
+}
+
+lisa.updatePixels();
+```
+
+Tadaaam ! En haut à gauche la palette calculée par k-means, à droite l'image original pour comparaison.
+
+![lisa03](lisa03.png)

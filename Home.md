@@ -168,10 +168,14 @@ Tadaaam ! En haut à gauche la palette calculée par k-means, à droite l'image 
 
 ![lisa03](lisa03.png)
 
-Bon, je sais, je peux faire ça avec Gimp en 10 secondes, mais c'est tellement plus fun de le faire tout seul comme un grand !
+À noter que les résultats son légèrement différents à chaque exécution car k-means trouve un optimum local et l'attribution initiale de clusters se fait aléatoirement.
+
+Bon, je sais, je peux faire ça avec Gimp en 10 secondes, mais on apprend beaucoup en faisant les choses tout seul comme un grand.
 
 Jouons encore un peu avec les couleurs. Un passage [ici](https://en.wikipedia.org/wiki/Color_quantization#Algorithms) a attiré mon attention.
 
 > The three color channels are usually red, green, and blue, but another popular choice is the Lab color space, in which Euclidean distance is more consistent with perceptual difference.
 
-Mais c'est quoi cet espace [Lab](https://en.wikipedia.org/wiki/CIELAB_color_space) ? Bon, je n'ai pas tout compris, mais ça ne m'étonne pas beaucoup, c'était inventé par des [illuminés](https://en.wikipedia.org/wiki/International_Commission_on_Illumination) :smiley:. En revanche, j'ai choppé des formules de conversion [ici](http://www.easyrgb.com/en/math.php).
+Mais c'est quoi cet espace [Lab](https://en.wikipedia.org/wiki/CIELAB_color_space) ? Bon, j'avoue que je n'ai pas tout compris, mais pour ma défense, c'est une invention [d'illuminés](https://en.wikipedia.org/wiki/International_Commission_on_Illumination) :smiley:.
+
+En revanche, j'ai choppé des formules de conversion [ici](http://www.easyrgb.com/en/math.php). L'implantation de ces formules fut longue et pénible et le [code](https://github.com/sbalev/rubikcubism/blob/master/color_tools.pde) résultant très, *très* moche. Mais j'ai tenté une conversion RGB -> Lab -> RGB sur l'image original et surprise, ça a marché du premier coup !

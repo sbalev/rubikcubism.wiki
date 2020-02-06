@@ -18,12 +18,12 @@ $ calc
 
 On aurait donc 15 x 22 cubes ou 45 x 66 « pixels ». Si ce sont des cubes standard, le tableau doit mesurer environ 85 x 125 cm avec une densité de 1.33 dpi. Cool !
 
-Première tâche, trouver une image de la Joconde en bonne résolution. Rapide recherche sur Google images, je tombe [ici](https://www.lequotidiendelart.com/articles/15526-la-joconde-d%C3%A9m%C3%A9nage.html). 1400 x 2052 pixels, magnifique ! Heureusement j'ai un écran 4K me permettant de voir l'image entier en 100%. Un petit passage par Gimp pour couper un peu les bords afin de passer à 1350 x 1980, soit 30*45 x 30*66 et c'est parti !
+Première tâche, trouver une image de la Joconde en bonne résolution. Rapide recherche sur Google images, je tombe [ici](https://www.lequotidiendelart.com/articles/15526-la-joconde-d%C3%A9m%C3%A9nage.html). 1400 x 2052 pixels, magnifique ! Heureusement j'ai un écran 4K me permettant de voir l'image entier en 100%. Un petit passage par Gimp pour couper un peu les bords afin de passer à 1350 x 1980, soit (30 * 45) x (30 * 66) et c'est parti !
 
 
 ## Première tentative
 
-Tout d'abord je dois réduire la taille de mon image à 45 x 66 pixels. Euh, pourquoi j'ai cherché une image de bonne résolution ? :confused: Au début je pensais séparer l'image en carrés 30 x 30 et calculer la couleur moyenne de chaque carrée, mais j'ai décidé de faire confiance à Processing qui fait peut-être la même chose mais en mieux :
+Tout d'abord je dois réduire la taille de mon image à 45 x 66 pixels. Euh, pourquoi j'ai cherché une image de bonne résolution ? :confused: Au début je pensais séparer l'image en carrés 30 x 30 et calculer la couleur moyenne de chaque carrée, mais j'ai décidé de faire confiance à Processing qui doit faire à peu près la même chose mais peut-être mieux :
 
 ```java
 final int LISA_W = 45;
@@ -78,7 +78,7 @@ float distColor(color c1, color c2) {
 }
 ```
 
-Et pour trouver la couleur la plus dans une palette :
+Et pour trouver la couleur la plus proche dans une palette :
 
 ```java
 color closestColor(color c, color[] palette) {
@@ -97,7 +97,7 @@ color closestColor(color c, color[] palette) {
 }
 ```
 
-Maintenant, pour dessiner l'image en couleurs Rubik's cube, il faut juste légèrement modifier la boucle qui parcourt les pixels ;
+Maintenant, pour dessiner l'image en couleurs Rubik's cube, il faut juste légèrement modifier le corps de la boucle qui parcourt les pixels ;
 
 ```java
 for (int y = 0; y < LISA_H; y++) {
@@ -111,3 +111,11 @@ for (int y = 0; y < LISA_H; y++) {
 ![lisa02](lisa02.png)
 
 Bah quoi ? C'est **mon** interprétation de la Joconde et je l'assume !
+
+Ok, les [couleurs](https://xkcd.com/1882/), ce n'est pas si simple. J'ai un plan qui va peut-être marcher mieux :
+  * Réduire le nombre des couleurs de l'image original à 6
+  * Faire une correspondance entre les 6 couleurs ainsi obtenues et les 6 couleurs du Rubik's cube
+
+## Quantification
+
+La [quantification des couleurs](https://en.wikipedia.org/wiki/Color_quantization) est une technique qui consiste à réduire le nombre des couleurs d'une image en la gardant visuellement proche de l'original. Le principe est de regrouper les couleurs proches en clusters et de prendre le « centre » de chaque cluster comme couleur représentatif. On considère toujours les couleurs comme des points dans un espace euclidien et on applique des techniques de clustering standard. C'est parti donc pour implanter la méthode des [k-means](https://en.wikipedia.org/wiki/K-means_clustering).

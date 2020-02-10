@@ -38,7 +38,6 @@ lisa.loadPixels();
 Maintenant il ne reste qu'à agrandir les pixels  et les dessiner en carrés :
 
 ```java
-lisa.loadPixels();
 stroke(0);
 int i = 0;
 for (int y = 0; y < LISA_H; y++) {
@@ -49,7 +48,7 @@ for (int y = 0; y < LISA_H; y++) {
 }
 ```
 
-Et voici le résultat (click droit sur l'image pour le voir en taille réelle):
+Et voici le résultat (click droit sur l'image pour la voir en taille réelle):
 
 ![lisa01](lisa01.png)
 
@@ -60,7 +59,7 @@ Maintenant les choses semblent simples : remplacer la couleur de chaque pixel pa
 Mais quelles sont les couleurs du Rubik's cube ? En googlant, je tombe sur [cette palette](https://www.schemecolor.com/rubik-cube-colors.php) qui me plaît bien :
 
 ```java
-color[] rubikColors = {
+final color[] RUBIK_COLORS = {
   #009B48, // green
   #B90000, // red
   #0045AD, // blue
@@ -102,7 +101,7 @@ Maintenant, pour dessiner l'image en couleurs Rubik's cube, il faut juste légè
 ```java
 for (int y = 0; y < LISA_H; y++) {
   for (int x = 0; x < LISA_W; x++) {
-    fill(closestColor(lisa.pixels[i++], rubikColors));
+    fill(closestColor(lisa.pixels[i++], RUBIK_COLORS));
     rect(x * LISA_PSIZE, y * LISA_PSIZE, LISA_PSIZE, LISA_PSIZE, LISA_PSIZE / 6);
   }
 }
@@ -170,12 +169,14 @@ Tadaaam ! En haut à gauche la palette calculée par k-means, à droite l'image 
 
 À noter que les résultats son légèrement différents à chaque exécution car k-means trouve un optimum local et l'attribution initiale de clusters se fait aléatoirement.
 
-Bon, je sais, je peux faire ça avec Gimp en 10 secondes, mais on apprend beaucoup en faisant les choses tout seul comme un grand.
+Bon, je sais, je peux faire ça avec Gimp en 10 secondes, mais on apprend beaucoup en faisant les choses tout seul comme un grand. En plus, c'est facile d'observer le fonctionnement de k-means itération par itération :
+
+![lisa04](lisa04.gif)
 
 Jouons encore un peu avec les couleurs. Un passage [ici](https://en.wikipedia.org/wiki/Color_quantization#Algorithms) a attiré mon attention.
 
 > The three color channels are usually red, green, and blue, but another popular choice is the Lab color space, in which Euclidean distance is more consistent with perceptual difference.
 
-Mais c'est quoi cet espace [Lab](https://en.wikipedia.org/wiki/CIELAB_color_space) ? Bon, j'avoue que je n'ai pas tout compris, mais pour ma défense, c'est une invention [d'illuminés](https://en.wikipedia.org/wiki/International_Commission_on_Illumination) :smiley:.
+Mais c'est quoi cet espace [Lab](https://en.wikipedia.org/wiki/CIELAB_color_space) ? Bon, j'avoue que je n'ai pas tout compris, mais pour ma défense, c'est une invention [d'illuminés](http://cie.co.at/) :smiley:.
 
-En revanche, j'ai choppé des formules de conversion [ici](http://www.easyrgb.com/en/math.php). L'implantation de ces formules fut longue et pénible et le [code](https://github.com/sbalev/rubikcubism/blob/master/color_tools.pde) résultant très, *très* moche. Mais j'ai tenté une conversion RGB -> Lab -> RGB sur l'image original et surprise, ça a marché du premier coup !
+En revanche, j'ai choppé des formules de conversion [ici](http://www.easyrgb.com/en/math.php). L'implantation de ces formules fut longue et pénible et le [code](https://github.com/sbalev/rubikcubism/blob/master/common/color_tools.pde) résultant très, *très* moche. Mais j'ai tenté une conversion RGB -> Lab -> RGB sur l'image original et surprise, ça a marché du premier coup !

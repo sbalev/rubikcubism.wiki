@@ -180,3 +180,9 @@ Jouons encore un peu avec les couleurs. Un passage [ici](https://en.wikipedia.or
 Mais c'est quoi cet espace [Lab](https://en.wikipedia.org/wiki/CIELAB_color_space) ? Bon, j'avoue que je n'ai pas tout compris, mais pour ma défense, c'est une invention [d'illuminés](http://cie.co.at/) :smiley:.
 
 En revanche, j'ai choppé des formules de conversion [ici](http://www.easyrgb.com/en/math.php). L'implantation de ces formules fut longue et pénible et le [code](https://github.com/sbalev/rubikcubism/blob/master/common/color_tools.pde) résultant très, *très* moche. Mais j'ai tenté une conversion RGB -> Lab -> RGB sur l'image original et surprise, ça a marché du premier coup !
+
+À gauche, quantification dans l'espace RGB, à droite dans l'espace Lab :
+
+![lisa05](lisa05.png)
+
+J'ai du mal à décider ce que je préfère. À gauche on a beaucoup plus de détails, mais à droite on a moins de bleu sur la peau et les couleurs sont peut-être plus naturels.

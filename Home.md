@@ -152,7 +152,7 @@ for (int i = 0; i < lisa.pixels.length; i++) {
 }
 
 // Run k-means
-KMeans km = new KMeans(arrPixels, rubikColors.length);
+KMeans km = new KMeans(arrPixels, RUBIK_COLORS.length);
 km.compute();
 
 // use the palette found by k-means

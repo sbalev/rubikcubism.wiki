@@ -218,6 +218,13 @@ Le code qui fait cette comparaison est [ici](https://github.com/sbalev/rubikcubi
 
 ## Problème d'affectation
 
-Maintenant il ne nous reste qu'à passer de la palette douce et pastelle de notre Joconde quantifiée à la palette vive et joyeuse du Rubik's cube. Pour cela, il faut résoudre un [problème d'affectation](https://en.wikipedia.org/wiki/Assignment_problem). Ce problème peut être formulé ainsi :
+Maintenant il ne nous reste qu'à passer de la palette douce et pastelle de notre Joconde quantifiée à la palette vive et joyeuse du Rubik's cube. Juste pour rigoler, commençons par un remplacement aléatoire:
 
-> Nous avons `n` agents (couleurs de la palette quantifiée) et `n` tâches. Chaque agent doit réaliser exactement une tâche et chaque tâche doit être réalisée (chaque couleur de la première palette doit être remplacée par une couleur de la deuxième et chaque couleur de la deuxième doit être présent). Affecter la tâche `j` à l'agent `i` nous coûte `c[i][j]` (la distance entre la couleur `i` de la première palette et la couleur `j` de la deuxième est `c[i][j]`). Le but est de minimiser le coût total (la somme des distances entre des couleurs remplacées).
+![lisa07](lisa07.png)
+
+
+Bon, ce n'est pas terrible. Une approche plus intelligente serait de résoudre un [problème d'affectation](https://en.wikipedia.org/wiki/Assignment_problem). Ce problème peut être formulé ainsi :
+
+> Nous avons `n` agents (couleurs de la palette quantifiée) et `n` tâches (couleurs de la palette Rubik). Chaque agent doit réaliser exactement une tâche et chaque tâche doit être réalisée (chaque couleur de la première palette doit être remplacée par une couleur de la deuxième et chaque couleur de la deuxième doit être présent). Affecter la tâche `j` à l'agent `i` nous coûte `c[i][j]` (la distance entre la couleur `i` de la première palette et la couleur `j` de la deuxième est `c[i][j]`). Le but est de minimiser le coût total (la somme des distances entre des paires de couleurs remplacées).
+
+J'ai honte de ce que je vais faire, mais j'ai trop la flemme d'implanter [l'algorithme hongrois](https://en.wikipedia.org/wiki/Hungarian_algorithm).

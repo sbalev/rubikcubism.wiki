@@ -119,7 +119,14 @@ Ok, les [couleurs](https://xkcd.com/1882/), ce n'est pas si simple. J'ai un plan
 
 La [quantification des couleurs](https://en.wikipedia.org/wiki/Color_quantization) est une technique qui consiste à réduire le nombre des couleurs d'une image en la gardant visuellement proche de l'original. Le principe est de regrouper les couleurs proches en clusters et de prendre le « centre » de chaque cluster comme couleur représentatif. On considère toujours les couleurs comme des points dans un espace euclidien et on applique des techniques de clustering standard. C'est parti donc pour implanter la méthode des [k-means](https://en.wikipedia.org/wiki/K-means_clustering). Et puisque on y est, faisons les choses proprement pour que la méthode puisse s'appliquer non seulement aux couleurs mais à n'importe quelles données.
 
-J'ai fait une petite classe et avant de l'utiliser pour les couleurs, un test rapide [ici](https://github.com/sbalev/rubikcubism/tree/master/test_kmeans) afin de m'assurer qu'elle fonctionne bien.
+Le fonctionnement des k-means est très simple :
+
+```java
+while(assignClusters()) updateCentroids();
+```
+`assignClusters()` attribue à chaque point le cluster dont le barycentre est le plus proche. `updateCentroids()` recalcule les barycentres selon la dernière attribution des clusters. On s'arrête quand aucun point ne change de cluster. On initialise en attribuant à chaque point un cluster au hasard.
+
+J'ai fait une petite [classe](https://github.com/sbalev/rubikcubism/blob/master/common/KMeans.pde) et avant de l'utiliser pour les couleurs, un test rapide [ici](https://github.com/sbalev/rubikcubism/tree/master/test_kmeans) afin de m'assurer qu'elle fonctionne bien.
 
 Bon, passons maintenant à l'application des k-means sur notre image. Tout d'abord deux fonctions de conversion entre tableau et couleur :
 
@@ -181,7 +188,7 @@ Juste pour le fun, un [dégradé](https://github.com/sbalev/rubikcubism/tree/mas
 
 ![gradients](gradients.png)
 
-Pour plus d'information sur la couleur, je recommande [ce livre](https://programmingdesignsystems.com/color/a-short-history-of-color-theory/index.html).
+Pour plus d'information sur les couleurs, je recommande [ce livre](https://programmingdesignsystems.com/color/a-short-history-of-color-theory/index.html).
 
 Réduisons maintenant la palette de notre image à 6 couleurs. À gauche, quantification dans l'espace RGB, à droite dans l'espace Lab :
 
@@ -208,3 +215,9 @@ Le produit cartésien (image à quantifier x espace) donne cela :
 Les lignes sont l'image de départ et les colonnes l'espace couleur. Encore une fois, les résultats varient d'une exécution à l'autre, mais étonnement, la plupart du temps je préfère 21 (image rétrécie / RGB). Intuitivement, j'ai mise tout le contraire, 12 (image original, Lab). Comme quoi, il ne faut pas se fier à son intuition !
 
 Le code qui fait cette comparaison est [ici](https://github.com/sbalev/rubikcubism/tree/master/quantization_cmp). Le nom de la classe [`QImage`](https://github.com/sbalev/rubikcubism/blob/master/common/QImage.pde) est un clin d'œil à [`PImage`](https://processing.org/reference/PImage.html) et ses `pixels` sont des indices dans sa `palette`.
+
+## Problème d'affectation
+
+Maintenant il ne nous reste qu'à passer de la palette douce et pastelle de notre Joconde quantifiée à la palette vive et joyeuse du Rubik's cube. Pour cela, il faut résoudre un [problème d'affectation](https://en.wikipedia.org/wiki/Assignment_problem). Ce problème peut être formulé ainsi :
+
+> Nous avons `n` agents (couleurs de la palette quantifiée) et `n` tâches. Chaque agent doit réaliser exactement une tâche et chaque tâche doit être réalisée (chaque couleur de la première palette doit être remplacée par une couleur de la deuxième et chaque couleur de la deuxième doit être présent). Affecter la tâche `j` à l'agent `i` nous coûte `c[i][j]` (la distance entre la couleur `i` de la première palette et la couleur `j` de la deuxième est `c[i][j]`). Le but est de minimiser le coût total (la somme des distances entre des couleurs remplacées).

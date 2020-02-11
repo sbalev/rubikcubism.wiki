@@ -197,7 +197,7 @@ Espace colorimétrique :
 
 Le produit cartésien (image à quantifier x espace) donne cela :
 
-![lisa06](lisa06)
+![lisa06](lisa06.png)
 
 Les lignes sont l'image de départ et les colonnes l'espace couleur. Encore une fois, les résultats varient d'une exécution à l'autre, mais étonnement, la plupart du temps je préfère 21 (image rétrécie / RGB). Intuitivement, j'ai mise tout le contraire, 12 (image original, Lab). Comme quoi, il ne faut pas se fier à son intuition !
 

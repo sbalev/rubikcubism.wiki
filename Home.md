@@ -141,10 +141,6 @@ Et ensuite :
 ```java
 lisa.loadPixels();
 
-PImage lisa = loadImage("joconde1350x1980.jpg");
-image(lisa, 1350, 0);
-lisa.loadPixels();
-
 // Prepare data for k-means
 float[][] arrPixels = new float[lisa.pixels.length][3];
 for (int i = 0; i < lisa.pixels.length; i++) {
@@ -186,3 +182,23 @@ En revanche, j'ai choppé des formules de conversion [ici](http://www.easyrgb.co
 ![lisa05](lisa05.png)
 
 J'ai du mal à décider ce que je préfère. À gauche on a beaucoup plus de détails, mais à droite on a moins de bleu sur la peau et les couleurs sont peut-être plus naturels.
+
+Bon, maintenant je dois transformer mon image initial de 1350 x 1980 pixels en [31744 couleurs](https://github.com/sbalev/rubikcubism/tree/master/count_colors) en image de 45 x 66 pixels en 6 couleurs. En gros, cela correspond à une compression qui va diviser l'information portée par l'image par 17K ! J'ai plusieurs possibilités.
+
+Image à quantifier :
+
+  1. Quantifier l'image original. Partager-le en carrés 30 x 30, trouver la couleur la plus fréquente pour chaque carré qui sera la couleur du pixel correspondant de l'image rétrécie.
+  2. Rétrécir l'image original en utilisant `PImage.resize()`. Quantifier l'image rétrécie.
+
+Espace colorimétrique :
+
+  1. RGB
+  2. Lab
+
+Le produit cartésien (image à quantifier x espace) donne cela :
+
+![lisa06](lisa06)
+
+Les lignes sont l'image de départ et les colonnes l'espace couleur. Encore une fois, les résultats varient d'une exécution à l'autre, mais étonnement, la plupart du temps je préfère 21 (image rétrécie / RGB). Intuitivement, j'ai mise tout le contraire, 12 (image original, Lab). Comme quoi, il ne faut pas se fier à son intuition !
+
+Le code qui fait cette comparaison est [ici](https://github.com/sbalev/rubikcubism/tree/master/quantization_cmp). Le nom de la classe [`QImage`](https://github.com/sbalev/rubikcubism/blob/master/common/QImage.pde) est un clin d'œil à [`PImage`](https://processing.org/reference/PImage.html) et ses `pixels` sont des indices dans sa `palette`.

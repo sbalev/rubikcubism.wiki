@@ -177,7 +177,13 @@ Mais c'est quoi cet espace [Lab](https://en.wikipedia.org/wiki/CIELAB_color_spac
 
 En revanche, j'ai choppé des formules de conversion [ici](http://www.easyrgb.com/en/math.php). L'implantation de ces formules fut longue et pénible et le [code](https://github.com/sbalev/rubikcubism/blob/master/common/color_tools.pde) résultant très, *très* moche. Mais j'ai tenté une conversion RGB -> Lab -> RGB sur l'image original et surprise, ça a marché du premier coup !
 
-À gauche, quantification dans l'espace RGB, à droite dans l'espace Lab :
+Juste pour le fun, un dégradé allant de pur vert à pur bleu avec une interpolation linéaire dans RGB, Lab et HSB :
+
+[gradients](gradients.png)
+
+Pour plus d'information sur la couleur, je recommande [ce livre](https://programmingdesignsystems.com/color/a-short-history-of-color-theory/index.html).
+
+Réduisons maintenant la palette de notre image à 6 couleurs. À gauche, quantification dans l'espace RGB, à droite dans l'espace Lab :
 
 ![lisa05](lisa05.png)
 

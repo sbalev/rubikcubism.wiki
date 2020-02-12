@@ -318,3 +318,5 @@ Cela me semble pertinent, j'aurais fait pareil à la main. D'ailleurs en utilisa
 On est pas loin du but ! Il ne reste qu'à mettre ce code dans une méthode [`changePalette()`] de la classe `QImage` et de l'appeler avant de dessiner Lisa. Et voilà !
 
 ![lisa08](lisa08.png)
+
+Bon, ma Lisa est beaucoup moins belle que l'original mais je l'aime bien quand-même.

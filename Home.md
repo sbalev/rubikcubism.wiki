@@ -1,5 +1,7 @@
 # Rubikcubisme
 
+![lisa_invader](lisa_invader.jpg)
+
 ## Introduction
 
 J'ai vu passer [ici](https://www.afp.com/fr/infos/3732/la-joconde-en-rubiks-cube-de-lartiste-invader-mise-aux-encheres-doc-1oh18v2) et [là](https://www.connaissancedesarts.com/art-contemporain/la-joconde-version-street-art-dinvader-en-vente-a-paris-11132126/) la news que la « Rubik Mona Lisa » de l'artiste [Invader](https://fr.wikipedia.org/wiki/Invader_(artiste)) sera mise en enchère le 23 février à Paris. J'adore l'idée du Rubikcubisme mais ce n'est pas dans mes moyens (prix estimé 120-150 K€). Je pourrais donc peut-être le copier ? Mais avant d'investir 4K€ en Rubik's cubes (ce qui n'est pas dans mes moyens non plus, mais plus facilement envisageable :wink:), j'ai décidé de produire une image pour voir si ça rend bien.
@@ -315,8 +317,16 @@ for (int c = 0; c < k; c++) {
 
 Cela me semble pertinent, j'aurais fait pareil à la main. D'ailleurs en utilisant `colorToLab()` à la place de `colorToRgb()` j'obtiens la même affectation. Et j'ass-ume les noms de mes variables !
 
-On est pas loin du but ! Il ne reste qu'à mettre ce code dans une méthode [`changePalette()`] de la classe `QImage` et de l'appeler avant de dessiner Lisa. Et voilà !
+On est pas loin du but ! Il ne reste qu'à mettre ce code dans une méthode [`changePalette()`](https://github.com/sbalev/rubikcubism/blob/master/common/QImage.pde#L80) de la classe `QImage` et de l'appeler avant de dessiner Lisa. Et voilà !
 
 ![lisa08](lisa08.png)
 
 Bon, ma Lisa est beaucoup moins belle que l'original mais je l'aime bien quand-même.
+
+[Ce sketch](https://github.com/sbalev/rubikcubism/blob/master/rubik_lisa/rubik_lisa.pde) génère une nouvelle Lisa à chaque click de la souris. En jouant avec, je constate que je tombe toujours sur quelques images typiques qui doivent correspondre aux minima locaux trouvés par k-means.
+
+[Ce sketch](https://github.com/sbalev/rubikcubism/blob/master/many_lisas/many_lisas.pde) génère 12 Lisas suffisamment distinctes (pixels en commun < 95%) :
+
+![many_lisas](many_lisas.png)
+
+Pour y arriver, j'ai dû faire 255.343 tentatives et faire tourner le ventilo. Les touches brûlent encore mes doigts pendant que j'écris ceci :smiley:. On remarque que dans certaines images il manque une ou plusieurs couleurs, il y en a une carrément monochrome. Ceci signifie que k-means a produit des clusters vides.

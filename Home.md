@@ -288,8 +288,8 @@ float[][] lisaRgb = new float[k][3];
 float[][] rubikRgb = new float[k][3];
 
 for (int c = 0; c < k; c++) {
-  colorToLab(lisaQ.palette[c], lisaRgb[c]);
-  colorToLab(RUBIK_COLORS[c], rubikRgb[c]);
+  colorToRgb(lisaQ.palette[c], lisaRgb[c]);
+  colorToRgb(RUBIK_COLORS[c], rubikRgb[c]);
 }
 
 for (int i = 0; i < k; i++) {
@@ -313,4 +313,8 @@ for (int c = 0; c < k; c++) {
 
 ![palettes](palettes.png)
 
-Cela me semble pertinent, j'aurais fait pareil à la main. D'ailleurs en utilisant `colorToLab()` à la place de `colorToRgb()` j'obtiens la même affectation.
+Cela me semble pertinent, j'aurais fait pareil à la main. D'ailleurs en utilisant `colorToLab()` à la place de `colorToRgb()` j'obtiens la même affectation. Et j'ass-ume les noms de mes variables !
+
+On est pas loin du but ! Il ne reste qu'à mettre ce code dans une méthode [`changePalette()`] de la classe `QImage` et de l'appeler avant de dessiner Lisa. Et voilà !
+
+![lisa08](lisa08.png)

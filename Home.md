@@ -131,6 +131,7 @@ J'ai fait une petite [classe](https://github.com/sbalev/rubikcubism/blob/master/
 Bon, passons maintenant à l'application des k-means sur notre image. Tout d'abord deux fonctions de conversion entre tableau et couleur :
 
 ```java
+// converts Processing's color to array of [r, g, b]
 void colorToRgb(color c, float[] rgb) {
   rgb[0] = red(c);
   rgb[1] = green(c);
@@ -196,11 +197,11 @@ Réduisons maintenant la palette de notre image à 6 couleurs. À gauche, quanti
 
 J'ai du mal à décider ce que je préfère. À gauche on a beaucoup plus de détails, mais à droite on a moins de bleu sur la peau et les couleurs sont peut-être plus naturels.
 
-Bon, maintenant je dois transformer mon image initial de 1350 x 1980 pixels en [31744 couleurs](https://github.com/sbalev/rubikcubism/tree/master/count_colors) en image de 45 x 66 pixels en 6 couleurs. En gros, cela correspond à une compression qui va diviser l'information portée par l'image par 17K ! J'ai plusieurs possibilités.
+Bon, maintenant je dois transformer mon image initial de 1350 x 1980 pixels à [31744 couleurs](https://github.com/sbalev/rubikcubism/tree/master/count_colors) en image de 45 x 66 pixels à 6 couleurs. En gros, cela correspond à une perte d'information de 17K fois ! J'ai plusieurs possibilités.
 
 Image à quantifier :
 
-  1. Quantifier l'image original. Partager-le en carrés 30 x 30, trouver la couleur la plus fréquente pour chaque carré qui sera la couleur du pixel correspondant de l'image rétrécie.
+  1. Quantifier l'image original. Partager-le en carrés de 30 x 30, trouver la couleur la plus fréquente pour chaque carré qui sera la couleur du pixel correspondant de l'image rétrécie.
   2. Rétrécir l'image original en utilisant `PImage.resize()`. Quantifier l'image rétrécie.
 
 Espace colorimétrique :
@@ -227,4 +228,47 @@ Bon, ce n'est pas terrible. Une approche plus intelligente serait de résoudre u
 
 > Nous avons `n` agents (couleurs de la palette quantifiée) et `n` tâches (couleurs de la palette Rubik). Chaque agent doit réaliser exactement une tâche et chaque tâche doit être réalisée (chaque couleur de la première palette doit être remplacée par une couleur de la deuxième et chaque couleur de la deuxième doit être présent). Affecter la tâche `j` à l'agent `i` nous coûte `c[i][j]` (la distance entre la couleur `i` de la première palette et la couleur `j` de la deuxième est `c[i][j]`). Le but est de minimiser le coût total (la somme des distances entre des paires de couleurs remplacées).
 
-J'ai honte de ce que je vais faire, mais j'ai trop la flemme d'implanter [l'algorithme hongrois](https://en.wikipedia.org/wiki/Hungarian_algorithm).
+J'ai une certaine culture OR et j'ai honte de ce que je vais faire, mais j'ai trop la flemme d'implanter [l'algorithme hongrois](https://en.wikipedia.org/wiki/Hungarian_algorithm) qui s'exécute en *O(n<sup>3</sup>)*. À la place, je vais brute-forcer en générant toutes les *n!* affectations possibles et en calculant le coût de chacune. Pour ma défense, pour *n = 6* on ne remarquera pas vraiment la différence du temps d'exécution.
+
+Il y a beaucoup de méthodes pour générer toutes les permutations de *n* éléments. J'ai choisi de les générer en ordre lexicographique (très inefficace parce que pour calculer le coût de chaque affectation je multiplie mon temps d'exécution encore par *n*, mais facile). Étant donné une permutation `a`, voici comment on trouve la suivante dans l'ordre lexicographique :
+
+  1. Trouver le plus grand `j` tel que `a[j] < a[j + 1]`. S'il y en a pas, stop, c'est la dernière permutation.
+  2. Trouver le plus grand `l` tel que `a[j] < a[l]`. Permuter `a[j]` et `a[l]`.
+  3. Renverser `a[j + 1] ... a[n - 1]`
+
+En code, cela se traduit en :
+
+```java
+boolean nextPerm(int[] a) {
+  int j, l, t;
+
+  // Find the biggest j such that a[j] < a[j + 1]
+  for (j = a.length - 2; j>= 0 && a[j] >= a[j + 1]; j--);
+  // If not such j, stop, this is the last permutation
+  if (j == -1) return false;
+  // Find the biggest l such that a[j] < a[l]
+  for (l = a.length - 1; a[j] >= a[l]; l--);
+  // Swap a[j] and a[l]
+  t = a[j]; a[j] = a[l]; a[l] = t;
+  // Reverse a[j + 1] ... a[n - 1]
+  for (j++, l = a.length - 1; j < l; j++, l--) {
+    t = a[j]; a[j] = a[l]; a[l] = t;
+  }
+  return true;
+}
+```
+
+Si par exemple on veut afficher toutes les permutations, on peut utiliser quelque chose comme :
+
+```java
+int[] a = new int[4];
+
+void setup() {
+  for (int i = 0; i < a.length; i++) a[i] = i;
+}
+
+void draw() {
+  println(java.util.Arrays.toString(a));
+  if (!nextPerm(a)) noLoop();
+}
+```

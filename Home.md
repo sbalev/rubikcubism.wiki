@@ -335,14 +335,14 @@ Pour y arriver, j'ai dû faire 255.343 tentatives et faire tourner le ventilo. L
 
 Ce qui est bien avec le code est que quand on sait Rubik-cubiser la Joconde, on sait transformer n'importe quel image sans commencer from scratch. Voici quelques tableaux célèbres, les reconnaissez-vous ?
 
-16 x 20 cubes :
+Le premier tableau de 16 x 20 cubes est facilement reconnaissable :
 
 ![bonus01](bonus01.png)
 
-20 x 16 cubes :
-
-![bonus02](bonus02.png)
-
-16 x 20 cubes :
+Avec le deuxième tableau de 20 x 16 cubes on monte le niveau de difficulté. On perd les détails mais la composition très particulière est un indice.
 
 ![bonus03](bonus03.png)
+
+Le troisième tableau (16 x 20 cubes) ne se prête pas du tout à l'exercice. À mon avis il est impossible à reconnaître sans <a title="Orange">indice1</a> et <a title="Le Havre">indice2</a>.
+
+![bonus02](bonus02.png)

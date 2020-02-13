@@ -197,7 +197,7 @@ Réduisons maintenant la palette de notre image à 6 couleurs. À gauche, quanti
 
 ![lisa05](lisa05.png)
 
-J'ai du mal à décider ce que je préfère. À gauche on a beaucoup plus de détails, mais à droite on a moins de bleu sur la peau et les couleurs sont peut-être plus naturels.
+J'ai du mal à décider ce que je préfère. À gauche on a beaucoup plus de détails, mais à droite on a moins de bleu sur la peau et les couleurs sont peut-être plus naturelles.
 
 Bon, maintenant je dois transformer mon image initial de 1350 x 1980 pixels à [31744 couleurs](https://github.com/sbalev/rubikcubism/tree/master/count_colors) en image de 45 x 66 pixels à 6 couleurs. En gros, cela correspond à une perte d'information de 17K fois ! J'ai plusieurs possibilités.
 
@@ -330,3 +330,19 @@ Bon, ma Lisa est beaucoup moins belle que l'original mais je l'aime bien quand-m
 ![many_lisas](many_lisas.png)
 
 Pour y arriver, j'ai dû faire 255.343 tentatives et faire tourner le ventilo. Les touches brûlent encore mes doigts pendant que j'écris ceci :smiley:. On remarque que dans certaines images il manque une ou plusieurs couleurs, il y en a une carrément monochrome. Ceci signifie que k-means a produit des clusters vides.
+
+## Bonus
+
+Ce qui est bien avec le code est que quand on sait Rubik-cubiser la Joconde, on sait transformer n'importe quel image sans commencer from scratch. Voici quelques tableaux célèbres, les reconnaissez-vous ?
+
+16 x 20 cubes :
+
+![bonus01](bonus01.png)
+
+20 x 16 cubes :
+
+![bonus02](bonus02.png)
+
+16 x 20 cubes :
+
+![bonus03](bonus03.png)

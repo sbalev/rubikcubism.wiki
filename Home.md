@@ -28,8 +28,8 @@ Première tâche, trouver une image de la Joconde en bonne résolution. Rapide r
 Tout d'abord je dois réduire la taille de mon image à 45 x 66 pixels. Euh, pourquoi j'ai cherché une image de bonne résolution ? :confused: Au début je pensais séparer l'image en carrés 30 x 30 et calculer la couleur moyenne de chaque carrée, mais j'ai décidé de faire confiance à Processing qui doit faire à peu près la même chose mais peut-être mieux :
 
 ```java
-final int LISA_W = 45;
-final int LISA_H = 66;
+final int LISA_W = 15 * 3;
+final int LISA_H = 22 * 3;
 final int LISA_PSIZE = 30;
 
 PImage lisa = loadImage("joconde1350x1980.jpg");
@@ -128,7 +128,7 @@ while(assignClusters()) updateCentroids();
 ```
 `assignClusters()` attribue à chaque point le cluster dont le barycentre est le plus proche. `updateCentroids()` recalcule les barycentres selon la dernière attribution des clusters. On s'arrête quand aucun point ne change de cluster. On initialise en attribuant à chaque point un cluster au hasard.
 
-J'ai fait une petite [classe](https://github.com/sbalev/rubikcubism/blob/master/common/KMeans.pde) et avant de l'utiliser pour les couleurs, un test rapide [ici](https://github.com/sbalev/rubikcubism/tree/master/test_kmeans) afin de m'assurer qu'elle fonctionne bien.
+J'ai fait une petite [classe](https://github.com/sbalev/rubikcubism/blob/master/common/KMeans.pde) et avant de l'utiliser pour les couleurs, un test rapide [ici](https://github.com/sbalev/rubikcubism/blob/master/test_kmeans/test_kmeans.pde) afin de m'assurer qu'elle fonctionne bien.
 
 Bon, passons maintenant à l'application des k-means sur notre image. Tout d'abord deux fonctions de conversion entre tableau et couleur :
 
@@ -175,7 +175,7 @@ Tadaaam ! En haut à gauche la palette calculée par k-means, à droite l'image 
 
 À noter que les résultats son légèrement différents à chaque exécution car k-means trouve un optimum local et l'attribution initiale de clusters se fait aléatoirement.
 
-Bon, je sais, je peux faire ça avec Gimp en 10 secondes, mais on apprend beaucoup en faisant les choses tout seul comme un grand. En plus, c'est facile d'observer le fonctionnement de k-means itération par itération :
+Bon, je sais, je peux faire ça avec Gimp en 10 secondes, mais on apprend beaucoup en faisant les choses tout seul comme un grand. En plus, c'est [facile](https://github.com/sbalev/rubikcubism/blob/master/quantization/quantization.pde) d'observer le fonctionnement de k-means itération par itération :
 
 ![lisa04](lisa04.gif)
 
@@ -187,19 +187,19 @@ Mais c'est quoi cet espace [Lab](https://en.wikipedia.org/wiki/CIELAB_color_spac
 
 En revanche, j'ai choppé des formules de conversion [ici](http://www.easyrgb.com/en/math.php). L'implantation de ces formules fut longue et pénible et le [code](https://github.com/sbalev/rubikcubism/blob/master/common/color_tools.pde) résultant très, *très* moche. Mais j'ai tenté une conversion RGB -> Lab -> RGB sur l'image original et surprise, ça a marché du premier coup !
 
-Juste pour le fun, un [dégradé](https://github.com/sbalev/rubikcubism/tree/master/gradients) allant de pur vert à pur bleu avec une interpolation linéaire dans RGB, Lab et HSB :
+Juste pour le fun, un [dégradé](https://github.com/sbalev/rubikcubism/tree/master/gradients/gradients.pde) allant de pur vert à pur bleu avec une interpolation linéaire dans RGB, Lab et HSB :
 
 ![gradients](gradients.png)
 
 Pour plus d'information sur les couleurs, je recommande [ce livre](https://programmingdesignsystems.com/color/a-short-history-of-color-theory/index.html).
 
-Réduisons maintenant la palette de notre image à 6 couleurs. À gauche, quantification dans l'espace RGB, à droite dans l'espace Lab :
+Voici [une comparaison](https://github.com/sbalev/rubikcubism/blob/master/quantization_lab/quantization_lab.pde) entre les quantifications dans les deux espaces. À gauche RGB, à droite Lab.
 
 ![lisa05](lisa05.png)
 
-J'ai du mal à décider ce que je préfère. À gauche on a beaucoup plus de détails, mais à droite on a moins de bleu sur la peau et les couleurs sont peut-être plus naturelles.
+J'ai du mal à décider laquelle je préfère. À gauche on a beaucoup plus de détails, mais à droite on a moins de bleu sur la peau et les couleurs sont peut-être plus naturelles.
 
-Bon, maintenant je dois transformer mon image initial de 1350 x 1980 pixels à [31744 couleurs](https://github.com/sbalev/rubikcubism/tree/master/count_colors) en image de 45 x 66 pixels à 6 couleurs. En gros, cela correspond à une perte d'information de 17K fois ! J'ai plusieurs possibilités.
+Bon, maintenant je dois transformer mon image initial de 1350 x 1980 pixels à [31744 couleurs](https://github.com/sbalev/rubikcubism/tree/master/count_colors/count_colors.pde) en image de 45 x 66 pixels à 6 couleurs. En gros, cela correspond à une perte d'information de 17K fois ! J'ai plusieurs possibilités.
 
 Image à quantifier :
 
@@ -217,7 +217,7 @@ Le produit cartésien (image à quantifier x espace) donne cela :
 
 Les lignes sont l'image de départ et les colonnes l'espace couleur. Encore une fois, les résultats varient d'une exécution à l'autre, mais étonnement, la plupart du temps je préfère 21 (image rétrécie / RGB). Intuitivement, j'ai mise tout le contraire, 12 (image original, Lab). Comme quoi, il ne faut pas se fier à son intuition !
 
-Le code qui fait cette comparaison est [ici](https://github.com/sbalev/rubikcubism/tree/master/quantization_cmp). Le nom de la classe [`QImage`](https://github.com/sbalev/rubikcubism/blob/master/common/QImage.pde) est un clin d'œil à [`PImage`](https://processing.org/reference/PImage.html) et ses `pixels` sont des indices dans sa `palette`.
+Le code qui fait cette comparaison est [ici](https://github.com/sbalev/rubikcubism/tree/master/quantization_cmp/quantization_cmp.pde). Le nom de la classe [`QImage`](https://github.com/sbalev/rubikcubism/blob/master/common/QImage.pde) est un clin d'œil à [`PImage`](https://processing.org/reference/PImage.html) et ses `pixels` sont des indices dans sa `palette`.
 
 ## Problème d'affectation
 
@@ -230,7 +230,7 @@ Bon, ce n'est pas terrible. Une approche plus intelligente serait de résoudre u
 
 > Nous avons `n` agents (couleurs de la palette quantifiée) et `n` tâches (couleurs de la palette Rubik). Chaque agent doit réaliser exactement une tâche et chaque tâche doit être réalisée (chaque couleur de la première palette doit être remplacée par une couleur de la deuxième et chaque couleur de la deuxième doit être présent). Affecter la tâche `j` à l'agent `i` nous coûte `c[i][j]` (la distance entre la couleur `i` de la première palette et la couleur `j` de la deuxième est `c[i][j]`). Le but est de minimiser le coût total (la somme des distances entre des paires de couleurs remplacées).
 
-J'ai une certaine culture OR et j'ai honte de ce que je vais faire, mais j'ai trop la flemme d'implanter [l'algorithme hongrois](https://en.wikipedia.org/wiki/Hungarian_algorithm) qui s'exécute en *O(n<sup>3</sup>)*. À la place, je vais brute-forcer en générant toutes les *n!* affectations possibles et en calculant le coût de chacune. Pour ma défense, pour *n = 6* on ne remarquera pas vraiment la différence du temps d'exécution.
+J'ai une certaine culture RO et j'ai honte de ce que je vais faire, mais j'ai trop la flemme d'implanter [l'algorithme hongrois](https://en.wikipedia.org/wiki/Hungarian_algorithm) qui s'exécute en *O(n<sup>3</sup>)*. À la place, je vais brute-forcer en générant toutes les *n!* affectations possibles et en calculant le coût de chacune. Pour ma défense, pour *n = 6* on ne remarquera pas vraiment la différence du temps d'exécution.
 
 Il y a beaucoup de méthodes pour générer toutes les permutations de *n* éléments. J'ai choisi de les générer en ordre lexicographique (très inefficace parce que pour calculer le coût de chaque affectation je multiplie mon temps d'exécution encore par *n*, mais facile). Étant donné une permutation `a`, voici comment on trouve la suivante dans l'ordre lexicographique :
 
@@ -335,7 +335,7 @@ Pour y arriver, j'ai dû faire 255.343 tentatives et faire tourner le ventilo. L
 
 Ce qui est bien avec le code est que quand on sait Rubik-cubiser la Joconde, on sait transformer n'importe quel image sans commencer from scratch. Voici quelques tableaux célèbres, les reconnaissez-vous ?
 
-Le premier tableau de 16 x 20 cubes est facilement reconnaissable :
+Le premier tableau de 16 x 20 cubes est facilement reconnaissable (enfin, au moins la série à laquelle il appartient).
 
 ![bonus01](bonus01.png)
 
@@ -343,6 +343,6 @@ Avec le deuxième tableau de 20 x 16 cubes on monte le niveau de difficulté. On
 
 ![bonus03](bonus03.png)
 
-Le troisième tableau (16 x 20 cubes) ne se prête pas du tout à l'exercice. À mon avis il est impossible à reconnaître sans <a title="Orange">indice1</a> et <a title="Le Havre">indice2</a>.
+Le troisième tableau (16 x 20 cubes) ne se prête pas du tout à l'exercice. À mon avis il est impossible à reconnaître sans <a title="Orange">indice1</a>. Si cela ne suffit pas, voici  <a title="Le Havre">indice2</a>.
 
 ![bonus02](bonus02.png)

@@ -4,7 +4,7 @@
 
 ## Introduction
 
-J'ai vu passer [ici](https://www.afp.com/fr/infos/3732/la-joconde-en-rubiks-cube-de-lartiste-invader-mise-aux-encheres-doc-1oh18v2) et [là](https://www.connaissancedesarts.com/art-contemporain/la-joconde-version-street-art-dinvader-en-vente-a-paris-11132126/) la news que la « Rubik Mona Lisa » de l'artiste [Invader](https://fr.wikipedia.org/wiki/Invader_(artiste)) sera mise en enchère le 23 février à Paris. J'adore l'idée du Rubikcubisme mais ce n'est pas dans mes moyens (prix estimé 120-150 K€). Je pourrais donc peut-être le copier ? Mais avant d'investir 4K€ en Rubik's cubes (ce qui n'est pas dans mes moyens non plus, mais plus facilement envisageable :wink:), j'ai décidé de produire une image pour voir si ça rend bien.
+J'ai vu passer [ici](https://www.afp.com/fr/infos/3732/la-joconde-en-rubiks-cube-de-lartiste-invader-mise-aux-encheres-doc-1oh18v2) et [là](https://www.connaissancedesarts.com/art-contemporain/la-joconde-version-street-art-dinvader-en-vente-a-paris-11132126/) la news que la « Rubik Mona Lisa » de l'artiste [Invader](https://fr.wikipedia.org/wiki/Invader_(artiste)) sera mise en enchère le 23 février à Paris. J'adore l'idée du [Rubikcubisme](https://www.space-invaders.com/post/rubikcubism/) mais ce n'est pas dans mes moyens (prix estimé 120-150 K€). Je pourrais donc peut-être le copier ? Mais avant d'investir 4K€ en Rubik's cubes (ce qui n'est pas dans mes moyens non plus, mais plus facilement envisageable :wink:), j'ai décidé de produire une image pour voir si ça rend bien.
 
 Les nombreux articles que j'ai lus disent que l'œuvre est composée de (près de) 330 Rubik's cubes. La Joconde de Leonardo fait 53 x 77 cm. En supposant qu'Invader a essayé d'avoir un format proche de l'original, faisons quelques calculs :
 

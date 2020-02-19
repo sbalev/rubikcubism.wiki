@@ -115,7 +115,7 @@ Bah quoi ? C'est **mon** interprétation de la Joconde et je l'assume !
 
 Ok, les [couleurs](https://xkcd.com/1882/), ce n'est pas si simple. J'ai un plan qui va peut-être marcher mieux :
   * Réduire le nombre des couleurs de l'image original à 6
-  * Faire une correspondance entre les 6 couleurs ainsi obtenues et les 6 couleurs du Rubik's cube
+  * Faire un mapping entre les 6 couleurs ainsi obtenues et les 6 couleurs du Rubik's cube
 
 ## Quantification
 
@@ -203,7 +203,7 @@ Bon, maintenant je dois transformer mon image initial de 1350 x 1980 pixels à [
 
 Image à quantifier :
 
-  1. Quantifier l'image original. Partager-le en carrés de 30 x 30, trouver la couleur la plus fréquente pour chaque carré qui sera la couleur du pixel correspondant de l'image rétrécie.
+  1. Quantifier l'image original. Partager-la en carrés de 30 x 30, trouver la couleur la plus fréquente pour chaque carré qui sera la couleur du pixel correspondant de l'image rétrécie.
   2. Rétrécir l'image original en utilisant `PImage.resize()`. Quantifier l'image rétrécie.
 
 Espace colorimétrique :
@@ -215,7 +215,7 @@ Le produit cartésien (image à quantifier x espace) donne cela :
 
 ![lisa06](lisa06.png)
 
-Les lignes sont l'image de départ et les colonnes l'espace couleur. Encore une fois, les résultats varient d'une exécution à l'autre, mais étonnement, la plupart du temps je préfère 21 (image rétrécie / RGB). Intuitivement, j'ai mise tout le contraire, 12 (image original, Lab). Comme quoi, il ne faut pas se fier à son intuition !
+Les lignes sont l'image de départ et les colonnes l'espace couleur. Encore une fois, les résultats varient d'une exécution à l'autre, mais étonnement, la plupart du temps je préfère 21 (image rétrécie / RGB). Intuitivement, j'ai misé tout le contraire, 12 (image original, Lab). Comme quoi, il ne faut pas se fier à son intuition !
 
 Le code qui fait cette comparaison est [ici](https://github.com/sbalev/rubikcubism/tree/master/quantization_cmp/quantization_cmp.pde). Le nom de la classe [`QImage`](https://github.com/sbalev/rubikcubism/blob/master/common/QImage.pde) est un clin d'œil à [`PImage`](https://processing.org/reference/PImage.html) et ses `pixels` sont des indices dans sa `palette`.
 
@@ -232,7 +232,7 @@ Bon, ce n'est pas terrible. Une approche plus intelligente serait de résoudre u
 
 J'ai une certaine culture RO et j'ai honte de ce que je vais faire, mais j'ai trop la flemme d'implanter [l'algorithme hongrois](https://en.wikipedia.org/wiki/Hungarian_algorithm) qui s'exécute en *O(n<sup>3</sup>)*. À la place, je vais brute-forcer en générant toutes les *n!* affectations possibles et en calculant le coût de chacune. Pour ma défense, pour *n = 6* on ne remarquera pas vraiment la différence du temps d'exécution.
 
-Il y a beaucoup de méthodes pour générer toutes les permutations de *n* éléments. J'ai choisi de les générer en ordre lexicographique (très inefficace parce que pour calculer le coût de chaque affectation je multiplie mon temps d'exécution encore par *n*, mais facile). Étant donné une permutation `a`, voici comment on trouve la suivante dans l'ordre lexicographique :
+Il y a [beaucoup de méthodes](http://www.cs.utsa.edu/~wagner/knuth/fasc2b.pdf) pour générer toutes les permutations de *n* éléments. J'ai choisi de les générer en ordre lexicographique. Étant donné une permutation `a`, voici comment on trouve la suivante dans l'ordre lexicographique :
 
   1. Trouver le plus grand `j` tel que `a[j] < a[j + 1]`. S'il y en a pas, stop, c'est la dernière permutation.
   2. Trouver le plus grand `l` tel que `a[j] < a[l]`. Permuter `a[j]` et `a[l]`.
@@ -321,7 +321,7 @@ On est pas loin du but ! Il ne reste qu'à mettre ce code dans une méthode [`ch
 
 ![lisa08](lisa08.png)
 
-Bon, ma Lisa est beaucoup moins belle que l'original mais je l'aime bien quand-même.
+Bon, ma Lisa est beaucoup moins belle que celle d'Invader mais je l'aime bien quand-même.
 
 [Ce sketch](https://github.com/sbalev/rubikcubism/blob/master/rubik_lisa/rubik_lisa.pde) génère une nouvelle Lisa à chaque click de la souris. En jouant avec, je constate que je tombe toujours sur quelques images typiques qui doivent correspondre aux minima locaux trouvés par k-means.
 
@@ -329,8 +329,8 @@ Bon, ma Lisa est beaucoup moins belle que l'original mais je l'aime bien quand-m
 
 ![many_lisas](many_lisas.png)
 
-Pour y arriver, j'ai dû faire 255.343 tentatives et faire tourner le ventilo. Les touches brûlent encore mes doigts pendant que j'écris ceci :smiley:. On remarque que dans certaines images il manque une ou plusieurs couleurs, il y en a une carrément monochrome. Ceci signifie que k-means a produit des clusters vides.
+Pour y arriver, j'ai dû faire 255 343 tentatives et faire tourner le ventilo. Les touches brûlent encore mes doigts pendant que j'écris ceci :smiley:. On remarque que dans certaines images il manque une ou plusieurs couleurs, il y en a une carrément monochrome. Ceci signifie que k-means a produit des clusters vides.
 
 ## Bonus
 
-Ce qui est bien avec le code est que quand on sait Rubik-cubiser la Joconde, on sait transformer n'importe quel image sans commencer from scratch. Je vais compléter cette section avec quelques tableaux célèbres.
+Ce qui est bien avec le code est que quand on sait Rubik-cubiser la Joconde, on sait transformer n'importe quelle image sans tout recommencer from scratch. Je vais compléter cette section avec quelques tableaux célèbres.

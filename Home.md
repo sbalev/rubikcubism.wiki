@@ -334,3 +334,13 @@ Pour y arriver, j'ai dû faire 255 343 tentatives et faire tourner le ventilo. L
 ## Bonus
 
 Ce qui est bien avec le code est que quand on sait Rubik-cubiser la Joconde, on sait transformer n'importe quelle image sans tout recommencer from scratch. Je vais compléter cette section avec quelques tableaux célèbres.
+
+---
+
+*Hexaèdre bleu*, 18 x 18 cubes, 19 février 2020 ([tableau original](https://fr.wikipedia.org/wiki/Carr%C3%A9_noir_sur_fond_blanc))
+
+![Hexaèdre bleu](blue_cube.png)
+
+Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236090260492290)
+
+---

@@ -344,3 +344,9 @@ Ce qui est bien avec le code est que quand on sait Rubik-cubiser la Joconde, on 
 Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236090260492290)
 
 ---
+
+*Vase avec douze tournecubes*, 16 x 20 cubes, 20 février 2020 ([tableau original](https://fr.wikipedia.org/wiki/Les_Tournesols))
+
+![Vase avec douze tournecubes](sunflowers.png)
+
+---

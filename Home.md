@@ -71,7 +71,7 @@ final color[] RUBIK_COLORS = {
 };
 ```
 
-Pour mesurer la « proximité » entre deux couleurs, je les considère comme des points dans un espacé 3D (RGB) et j'utilise la distance Euclidienne :
+Pour mesurer la « proximité » entre deux couleurs, je les considère comme des points dans un espace 3D (RGB) et j'utilise la distance Euclidienne :
 
 ```java
 float distColor(color c1, color c2) {
@@ -114,7 +114,7 @@ for (int y = 0; y < LISA_H; y++) {
 Bah quoi ? C'est **mon** interprétation de la Joconde et je l'assume !
 
 Ok, les [couleurs](https://xkcd.com/1882/), ce n'est pas si simple. J'ai un plan qui va peut-être marcher mieux :
-  * Réduire le nombre des couleurs de l'image original à 6
+  * Réduire le nombre des couleurs de l'image originale à 6
   * Faire un mapping entre les 6 couleurs ainsi obtenues et les 6 couleurs du Rubik's cube
 
 ## Quantification
@@ -140,7 +140,7 @@ void colorToRgb(color c, float[] rgb) {
   rgb[2] = blue(c);
 }
 
-// converts array array of [r, g, b] to Processing's color
+// converts array of [r, g, b] to Processing's color
 color rgbToColor(float[] rgb) {
   return color(rgb[0], rgb[1], rgb[2]);
 }
@@ -199,7 +199,7 @@ Voici [une comparaison](https://github.com/sbalev/rubikcubism/blob/master/quanti
 
 J'ai du mal à décider laquelle je préfère. À gauche on a beaucoup plus de détails, mais à droite on a moins de bleu sur la peau et les couleurs sont peut-être plus naturelles.
 
-Bon, maintenant je dois transformer mon image initial de 1350 x 1980 pixels à [31744 couleurs](https://github.com/sbalev/rubikcubism/tree/master/count_colors/count_colors.pde) en image de 45 x 66 pixels à 6 couleurs. En gros, cela correspond à une perte d'information de 17K fois ! J'ai plusieurs possibilités.
+Bon, maintenant je dois transformer mon image initiale de 1350 x 1980 pixels à [31744 couleurs](https://github.com/sbalev/rubikcubism/tree/master/count_colors/count_colors.pde) en image de 45 x 66 pixels à 6 couleurs. En gros, cela correspond à une perte d'information de 17K fois ! J'ai plusieurs possibilités.
 
 Image à quantifier :
 
@@ -337,16 +337,22 @@ Ce qui est bien avec le code est que quand on sait Rubik-cubiser la Joconde, on 
 
 ---
 
-*Hexaèdre bleu*, 18 x 18 cubes, 19 février 2020 ([tableau original](https://fr.wikipedia.org/wiki/Carr%C3%A9_noir_sur_fond_blanc))
-
 ![Hexaèdre bleu](blue_cube.png)
+
+*Hexaèdre bleu*, 18 x 18 cubes, 19 février 2020 ([tableau original](https://fr.wikipedia.org/wiki/Carr%C3%A9_noir_sur_fond_blanc))
 
 Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236090260492290)
 
 ---
 
+![Vase avec douze tournecubes](sunflowers.png)
+
 *Vase avec douze tournecubes*, 16 x 20 cubes, 20 février 2020 ([tableau original](https://fr.wikipedia.org/wiki/Les_Tournesols))
 
-![Vase avec douze tournecubes](sunflowers.png)
+---
+
+![American Rubik](gothic.png)
+
+*American Rubik*, 16 x 20 cubes, 21 février 2020 ([tableau original](https://en.wikipedia.org/wiki/American_Gothic))
 
 ---

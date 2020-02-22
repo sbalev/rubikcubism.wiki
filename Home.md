@@ -339,7 +339,7 @@ Ce qui est bien avec le code est que quand on sait Rubik-cubiser la Joconde, on 
 
 ![Hexaèdre bleu](blue_cube.png)
 
-*Hexaèdre bleu*, 18 x 18 cubes, 19 février 2020 ([tableau original](https://fr.wikipedia.org/wiki/Carr%C3%A9_noir_sur_fond_blanc))
+*Hexaèdre bleu*, 18 x 18 cubes, RGB quantization, 19 février 2020 ([tableau original](https://fr.wikipedia.org/wiki/Carr%C3%A9_noir_sur_fond_blanc))
 
 Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236090260492290)
 
@@ -347,12 +347,18 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 
 ![Vase avec douze tournecubes](sunflowers.png)
 
-*Vase avec douze tournecubes*, 16 x 20 cubes, 20 février 2020 ([tableau original](https://fr.wikipedia.org/wiki/Les_Tournesols))
+*Vase avec douze tournecubes*, 16 x 20 cubes, RGB quantization, 20 février 2020 ([tableau original](https://fr.wikipedia.org/wiki/Les_Tournesols))
 
 ---
 
 ![American Rubik](gothic.png)
 
-*American Rubik*, 16 x 20 cubes, 21 février 2020 ([tableau original](https://en.wikipedia.org/wiki/American_Gothic))
+*American Rubik*, 16 x 20 cubes, RGB quantization, 21 février 2020 ([tableau original](https://en.wikipedia.org/wiki/American_Gothic))
+
+---
+
+![Can't solve the cube!](scream.png)
+
+*Can't solve this cube!*, 16 x 20 cubes, Lab quantization, 22 février 2020 ([tableau original](https://en.wikipedia.org/wiki/The_Scream))
 
 ---

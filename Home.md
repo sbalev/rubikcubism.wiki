@@ -357,8 +357,14 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 
 ---
 
-![Can't solve the cube!](scream.png)
+![Can't solve this cube!](scream.png)
 
 *Can't solve this cube!*, 16 x 20 cubes, Lab quantization, 22 février 2020 ([tableau original](https://en.wikipedia.org/wiki/The_Scream))
+
+---
+
+![Impression, carré levant](soleil_levant_1_19865.png)
+
+*Impression, carré levant* 20 * 16 cubes, RGB quantization, seed 19865, 23 février 2020, ([tableau original](https://fr.wikipedia.org/wiki/Impression,_soleil_levant))
 
 ---

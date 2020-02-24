@@ -4,7 +4,7 @@
 
 ## Introduction
 
-J'ai vu passer [ici](https://www.afp.com/fr/infos/3732/la-joconde-en-rubiks-cube-de-lartiste-invader-mise-aux-encheres-doc-1oh18v2) et [là](https://www.connaissancedesarts.com/art-contemporain/la-joconde-version-street-art-dinvader-en-vente-a-paris-11132126/) la news que la « Rubik Mona Lisa » de l'artiste [Invader](https://fr.wikipedia.org/wiki/Invader_(artiste)) sera mise en enchère le 23 février à Paris. J'adore l'idée du [Rubikcubisme](https://www.space-invaders.com/post/rubikcubism/) mais ce n'est pas dans mes moyens (prix estimé 120-150 K€). Je pourrais donc peut-être le copier ? Mais avant d'investir 4K€ en Rubik's cubes (ce qui n'est pas dans mes moyens non plus, mais plus facilement envisageable :wink:), j'ai décidé de produire une image pour voir si ça rend bien.
+J'ai vu passer [ici](https://www.afp.com/fr/infos/3732/la-joconde-en-rubiks-cube-de-lartiste-invader-mise-aux-encheres-doc-1oh18v2) et [là](https://www.connaissancedesarts.com/art-contemporain/la-joconde-version-street-art-dinvader-en-vente-a-paris-11132126/) la news que la « Rubik Mona Lisa » de l'artiste [Invader](https://fr.wikipedia.org/wiki/Invader_(artiste)) sera mise en enchère le 23 février à Paris. J'adore l'idée du [Rubikcubisme](https://www.space-invaders.com/post/rubikcubism/) mais ce n'est pas dans mes moyens (prix estimé 120-150 K€). EDIT : [vendu](https://www.reuters.com/article/us-france-monalisa-rubik/invaders-rubik-mona-lisa-beats-estimate-at-paris-auction-idUSKCN20H0RV) pour 48,2K€, c'est définitivement pas pour moi ! Je pourrais donc peut-être le copier ? Mais avant d'investir 4K€ en Rubik's cubes (ce qui n'est pas dans mes moyens non plus, mais plus facilement envisageable :wink:), j'ai décidé de produire une image pour voir si ça rend bien.
 
 Les nombreux articles que j'ai lus disent que l'œuvre est composée de (près de) 330 Rubik's cubes. La Joconde de Leonardo fait 53 x 77 cm. En supposant qu'Invader a essayé d'avoir un format proche de l'original, faisons quelques calculs :
 
@@ -365,6 +365,12 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 
 ![Impression, carré levant](soleil_levant_1_19865.png)
 
-*Impression, carré levant* 20 * 16 cubes, RGB quantization, seed 19865, 23 février 2020, ([tableau original](https://fr.wikipedia.org/wiki/Impression,_soleil_levant))
+*Impression, carré levant*, 20 * 16 cubes, RGB quantization, seed 19865, 23 février 2020, ([tableau original](https://fr.wikipedia.org/wiki/Impression,_soleil_levant))
+
+---
+
+![Nightcubers](nighthawks_1_2321.png)
+
+*Nightcubers*, 25 x 14 cubes, RGB quantization, seed 2321, 24 février 2020. ([tableau original](https://en.wikipedia.org/wiki/Nighthawks_(painting)))
 
 ---

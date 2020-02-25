@@ -365,12 +365,18 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 
 ![Impression, carré levant](soleil_levant_1_19865.png)
 
-*Impression, carré levant*, 20 * 16 cubes, RGB quantization, seed 19865, 23 février 2020, ([tableau original](https://fr.wikipedia.org/wiki/Impression,_soleil_levant))
+*Impression, carré levant*, 20 x 16 cubes, RGB quantization, seed 19865, 23 février 2020, ([tableau original](https://fr.wikipedia.org/wiki/Impression,_soleil_levant))
 
 ---
 
 ![Nightcubers](nighthawks_1_2321.png)
 
 *Nightcubers*, 25 x 14 cubes, RGB quantization, seed 2321, 24 février 2020. ([tableau original](https://en.wikipedia.org/wiki/Nighthawks_(painting)))
+
+---
+
+![Cubotticelli](Botticelli)
+
+*The birth of Cubus (Cubotticelli)*, 24 x 15 cubes, Lab quantization, seed 3000, 25 février 2020. ([tableau original](https://en.wikipedia.org/wiki/The_Birth_of_Venus))
 
 ---

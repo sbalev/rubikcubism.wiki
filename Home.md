@@ -375,7 +375,7 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 
 ---
 
-![Cubotticelli](Botticelli)
+![Cubotticelli](venus_2_3000.png)
 
 *The birth of Cubus (Cubotticelli)*, 24 x 15 cubes, Lab quantization, seed 3000, 25 février 2020. ([tableau original](https://en.wikipedia.org/wiki/The_Birth_of_Venus))
 

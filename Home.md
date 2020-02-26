@@ -386,3 +386,9 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 *Cheval de cubes*, 22 x 15 cubes, Lab quantization, seed 150592, 26 février 2020. ([tableau original](https://www.marcchagall.net/circus-horse.jsp))
 
 ---
+
+![The Rubik's circus](cirque_2_81191.png)
+
+*The Rubik's Circus*, 16 x 20 cubes, Lab quantization, sees 81191, 26 février 2020. ([tableau original](https://fr.wikipedia.org/wiki/Le_Cirque_(Seurat)))
+
+---

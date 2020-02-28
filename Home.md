@@ -389,12 +389,18 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 
 ![The Rubik's circus](cirque_2_81191.png)
 
-*The Rubik's Circus*, 16 x 20 cubes, Lab quantization, sees 81191, 26 février 2020. ([tableau original](https://fr.wikipedia.org/wiki/Le_Cirque_(Seurat)))
+*The Rubik's Circus*, 16 x 20 cubes, Lab quantization, seed 81191, 26 février 2020. ([tableau original](https://fr.wikipedia.org/wiki/Le_Cirque_(Seurat)))
 
 ---
 
 ![The Rubikmaid](lait_1_90263.png)
 
 *The Rubikmaid*, 17 x 19 cubes, RGB quantization, seed 90263, 27 février 2020. ([tableau original](https://en.wikipedia.org/wiki/The_Milkmaid_(Vermeer)))
+
+---
+
+![Le fils du cube](sonofman_2_6569.png)
+
+*Le fils du cube*, 15 x 22 cubes, Lab quantization, seed 6569, 28 février 2020. ([tableau original](https://en.wikipedia.org/wiki/The_Son_of_Man))
 
 ---

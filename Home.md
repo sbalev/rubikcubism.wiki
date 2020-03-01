@@ -404,3 +404,9 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 *Le fils du cube*, 15 x 22 cubes, Lab quantization, seed 6569, 28 février 2020. ([tableau original](https://en.wikipedia.org/wiki/The_Son_of_Man))
 
 ---
+
+![Момиче с кубове](momiche_2_152552.png)
+
+*Момиче с кубове (A girl with cubes)*, 15 x 22 cubes, Lab quantization, seed 152552, 29 février 2020. ([tableau original](https://www.pinterest.fr/pin/415527503089280486/))
+
+---

@@ -410,3 +410,9 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 *Момиче с кубове (A girl with cubes)*, 15 x 22 cubes, Lab quantization, seed 152552, 29 février 2020. ([tableau original](https://www.pinterest.fr/pin/415527503089280486/))
 
 ---
+
+![Frida con collar de cubos](frida_1_28926.png)
+
+*Frida con collar de cubos*, 16 x 20 cubes, RGB quantization, seed 28926, 1er mars 2020. ([tableau original])(https://en.wikipedia.org/wiki/Self-Portrait_with_Thorn_Necklace_and_Hummingbird)
+
+---

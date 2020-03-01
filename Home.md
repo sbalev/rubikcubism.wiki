@@ -413,6 +413,6 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 
 ![Frida con collar de cubos](frida_1_28926.png)
 
-*Frida con collar de cubos*, 16 x 20 cubes, RGB quantization, seed 28926, 1er mars 2020. ([tableau original])(https://en.wikipedia.org/wiki/Self-Portrait_with_Thorn_Necklace_and_Hummingbird)
+*Frida con collar de cubos*, 16 x 20 cubes, RGB quantization, seed 28926, 1er mars 2020. ([tableau original](https://en.wikipedia.org/wiki/Self-Portrait_with_Thorn_Necklace_and_Hummingbird))
 
 ---

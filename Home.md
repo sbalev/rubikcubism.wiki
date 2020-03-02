@@ -422,3 +422,9 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 *Élisabeth au chapeau de cubes*, 15 x 22 cubes, RGB quantization, seed 80992, 2 mars 2020. ([tableau original](https://commons.wikimedia.org/wiki/File:Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vig%C3%A9e-Lebrun.jpg))
 
 ---
+
+![La grande Vague de Cubewaga](wave_1_60190.png)
+
+*La grande Vague de Cubewaga*, 22 x 15 cubes, RBG quantization, seed 60190, 2 mars 2020. ([tableau original](https://fr.wikipedia.org/wiki/La_Grande_Vague_de_Kanagawa))
+
+---

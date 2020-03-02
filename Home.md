@@ -416,3 +416,9 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 *Frida con collar de cubos*, 16 x 20 cubes, RGB quantization, seed 28926, 1er mars 2020. ([tableau original](https://en.wikipedia.org/wiki/Self-Portrait_with_Thorn_Necklace_and_Hummingbird))
 
 ---
+
+![Élisabeth au chapeau de cubes](paille_1_80992.png)
+
+*Élisabeth au chapeau de cubes*, 15 x 22 cubes, RGB quantization, seed 80992, 2 mars 2020. ([tableau original](https://commons.wikimedia.org/wiki/File:Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vig%C3%A9e-Lebrun.jpg))
+
+---

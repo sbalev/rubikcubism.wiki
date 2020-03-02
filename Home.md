@@ -423,8 +423,8 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 
 ---
 
-![La grande Vague de Cubewaga](wave_1_60190.png)
+![La grande vague de Cubewaga](wave_1_60190.png)
 
-*La grande Vague de Cubewaga*, 22 x 15 cubes, RBG quantization, seed 60190, 2 mars 2020. ([tableau original](https://fr.wikipedia.org/wiki/La_Grande_Vague_de_Kanagawa))
+*La grande vague de Cubewaga*, 22 x 15 cubes, RGB quantization, seed 60190, 2 mars 2020. ([tableau original](https://fr.wikipedia.org/wiki/La_Grande_Vague_de_Kanagawa))
 
 ---

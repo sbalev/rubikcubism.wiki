@@ -428,3 +428,9 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 *La grande vague de Cubewaga*, 22 x 15 cubes, RGB quantization, seed 60190, 2 mars 2020. ([tableau original](https://fr.wikipedia.org/wiki/La_Grande_Vague_de_Kanagawa))
 
 ---
+
+![La persistance du cube](memory_1_24521.png)
+
+*La persistance du cube*, 21 x 16 cubes, RGB quantization, seed 24521, 3 mars 2020. ([tableau original](https://en.wikipedia.org/wiki/The_Persistence_of_Memory))
+
+---

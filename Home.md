@@ -446,3 +446,9 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 *The Rubikiss*, 18 x 18 cubes, RGB quantization, seed 8316, 5 mars 2020. ([tableau original](https://en.wikipedia.org/wiki/The_Kiss_(Klimt)))
 
 ---
+
+![Les cubes d'Avignon](avignon_2_2565.png)
+
+*Les cubes d'Avignon*, 18 x 18 cubes, Lab quantization, seed 2565, 6 mars 2020. ([tableau original](https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon))
+
+---

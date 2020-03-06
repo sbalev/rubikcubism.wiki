@@ -440,3 +440,9 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 *La danse des cubes*, 22 x 15 cubes, Lab quantization, seed 1497, 4 mars 2020. ([tableau original](https://en.wikipedia.org/wiki/Dance_(Matisse)))
 
 ---
+
+![The Rubikiss](kiss_1_8316.png)
+
+*The Rubikiss*, 18 x 18 cubes, RGB quantization, seed 8316, 5 mars 2020. ([tableau original](https://en.wikipedia.org/wiki/The_Kiss_(Klimt)))
+
+---

@@ -434,3 +434,9 @@ Proposé par [@RecRuinLandscp](https://twitter.com/RecRuinLandscp/status/1230236
 *La persistance du cube*, 21 x 16 cubes, RGB quantization, seed 24521, 3 mars 2020. ([tableau original](https://en.wikipedia.org/wiki/The_Persistence_of_Memory))
 
 ---
+
+![La danse des cubes](dance_2_1497.png)
+
+*La danse des cubes*, 22 x 15 cubes, Lab quantization, seed 1497, 4 mars 2020. ([tableau original](https://en.wikipedia.org/wiki/Dance_(Matisse)))
+
+---
